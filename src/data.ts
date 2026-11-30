@@ -1,5 +1,3 @@
-// Edit this file to make the site yours. Everything in [BRACKETS] is a placeholder.
-
 export const profile = {
   name: 'Gianmarco Iparraguirre',
   university: 'University of Michigan',
@@ -17,36 +15,11 @@ export type Project = {
   title: string
   description: string
   tags: string[]
-  href: string
+  href?: string
+  slug?: string
+  linkLabel?: string
   icon: 'grid' | 'search' | 'mapreduce'
 }
-
-// export const projects: Project[] = [
-//   {
-//     id: '01_pathfinder',
-//     title: 'Pathfinder',
-//     description: 'Interactive visualizer for BFS, Dijkstra and A* on a drawable grid.',
-//     tags: ['TypeScript', 'Canvas'],
-//     href: '#',
-//     icon: 'grid',
-//   },
-//   {
-//     id: '02_minishell',
-//     title: 'Minishell',
-//     description: 'A Unix shell in C with pipes, redirection and background job control.',
-//     tags: ['C', 'POSIX'],
-//     href: '#',
-//     icon: 'shell',
-//   },
-//   {
-//     id: '03_studysync',
-//     title: 'StudySync',
-//     description: 'Full-stack app that finds shared free time for study groups.',
-//     tags: ['React', 'Node', 'PostgreSQL'],
-//     href: '#',
-//     icon: 'calendar',
-//   },
-// ]
 
 export const projects: Project[] = [
   {
@@ -62,15 +35,17 @@ export const projects: Project[] = [
     title: 'Search Engine',
     description: 'A scalable search engine over a Wikipedia crawl. Uses MapReduce to build an inverted index, sharded Flask index servers for tf-idf and PageRank ranking, and a web UI with LLM-generated summaries.',
     tags: ['Python', 'Flask', 'MapReduce'],
-    href: '#',
+    slug: 'search-engine',
+    linkLabel: 'read write-up',
     icon: 'search',
   },
   {
     id: '03_mapreduce',
     title: 'MapReduce',
-    description: 'A fault-tolerant, multithreaded MapReduce framework in Python. A Manager distributes map and reduce tasks to Workers over TCP, with UDP heartbeats and automatic recovery from Worker failures.',
+    description: 'A multithreaded MapReduce framework in Python. A Manager distributes map and reduce tasks to Workers over TCP, uses UDP heartbeats to detect failed Workers, and reassigns their tasks.',
     tags: ['Python', 'Multithreading', 'Distributed Systems'],
-    href: '#',
+    slug: 'mapreduce',
+    linkLabel: 'read write-up',
     icon: 'mapreduce',
   },
 ];
@@ -85,5 +60,5 @@ export const links = [
   { label: 'email', href: 'mailto:giparraguirre14@gmail.com' },
   { label: 'github', href: 'https://github.com/giparraguirre' },
   { label: 'linkedin', href: 'https://www.linkedin.com/in/gianmarcoiparraguirre/' },
-  { label: 'resume.pdf', href: '#' },
+  { label: 'resume.pdf', href: './resume.pdf' },
 ]

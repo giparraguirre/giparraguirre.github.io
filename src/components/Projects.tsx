@@ -90,11 +90,19 @@ export default function Projects() {
                 </span>
               ))}
             </div>
-            <div className="card-foot">
-              <a className="btn" href={p.href}>
-                &gt; open repo
-              </a>
-            </div>
+            {p.slug ? (
+              <div className="card-foot">
+                <a className="btn" href={`#/writeup/${p.slug}`}>
+                  &gt; {p.linkLabel ?? 'read write-up'}
+                </a>
+              </div>
+            ) : p.href && p.href !== '#' ? (
+              <div className="card-foot">
+                <a className="btn" href={p.href}>
+                  &gt; open repo
+                </a>
+              </div>
+            ) : null}
           </Panel>
         ))}
       </div>

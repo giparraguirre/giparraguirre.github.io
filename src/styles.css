@@ -101,6 +101,28 @@ h2 { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: 20p
 .chips { padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
 .chip { font-size: 22px; line-height: 1; background: var(--bg); border: 3px solid var(--border); padding: 8px 12px; color: var(--text); }
 
+/* write-up pages */
+.writeup { max-width: 820px; padding-top: 32px; }
+.back { align-self: flex-start; }
+.note { margin: 0; color: var(--text-dim); }
+.writeup-body { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 14px; }
+.writeup-body h2 { font-size: 14px; }
+.writeup-body p { margin: 0; font-size: 24px; color: var(--text-soft); }
+
+.diagram { display: block; height: auto; }
+.diagram .bg { fill: var(--bg); }
+.diagram .box { fill: var(--panel); stroke: var(--border); stroke-width: 3; }
+.diagram .worker { stroke: var(--cyan); }
+.diagram text { fill: var(--text); font-family: var(--font-body); font-size: 19px; text-anchor: middle; }
+.diagram .sub { font-size: 14px; fill: var(--text-soft); }
+.diagram .legend text { text-anchor: start; font-size: 17px; }
+.diagram .arrow { stroke: var(--green); stroke-width: 2; }
+.diagram .head { fill: var(--green); }
+.diagram .dashed { stroke-dasharray: 6 5; }
+.search-diagram text { font-weight: 700; }
+.search-diagram .sub { font-weight: 400; fill: var(--text-dim); }
+.search-diagram .legend text { font-weight: 400; }
+
 /* ---- animation ---- */
 .cursor { display: inline-block; width: 12px; height: 22px; background: var(--green); vertical-align: -3px; animation: cur 1s steps(1, end) infinite; }
 .cursor-lg { margin-left: 10px; height: clamp(20px, 3.4vw, 34px); width: clamp(14px, 2.4vw, 24px); vertical-align: -2px; }
