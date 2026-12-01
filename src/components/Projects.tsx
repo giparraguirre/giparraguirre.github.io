@@ -5,22 +5,29 @@ function Icon({ kind }: { kind: Project['icon'] }) {
   return (
     <svg width="64" height="64" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
       <rect width="16" height="16" fill="#0B1630" />
-      {kind === 'grid' && (
+      {kind === 'fakebook' && (
         <>
-          <g fill="#26457F">
-            <rect x="0" y="5" width="16" height="1" />
-            <rect x="0" y="10" width="16" height="1" />
-            <rect x="5" y="0" width="1" height="16" />
-            <rect x="10" y="0" width="1" height="16" />
+          <g fill="#3E6AA8">
+            <rect x="5" y="4" width="6" height="1" />
+            <rect x="7" y="5" width="2" height="3" />
           </g>
           <g fill="#7DFFA8">
-            <rect x="1" y="7" width="5" height="2" />
-            <rect x="5" y="3" width="2" height="6" />
-            <rect x="5" y="3" width="6" height="2" />
-            <rect x="9" y="3" width="2" height="9" />
-            <rect x="9" y="11" width="5" height="2" />
+            <rect x="2" y="1" width="2" height="2" />
+            <rect x="1" y="4" width="4" height="2" />
           </g>
-          <rect x="12" y="11" width="3" height="3" fill="#FF7A93" />
+          <g fill="#FFC46B">
+            <rect x="12" y="1" width="2" height="2" />
+            <rect x="11" y="4" width="4" height="2" />
+          </g>
+          <g fill="#5ED4E8">
+            <rect x="4" y="8" width="8" height="1" />
+            <rect x="3" y="9" width="10" height="5" />
+            <rect x="4" y="14" width="8" height="1" />
+          </g>
+          <g fill="#07101F">
+            <rect x="4" y="10" width="8" height="1" />
+            <rect x="4" y="12" width="8" height="1" />
+          </g>
         </>
       )}
       {kind === 'search' && (

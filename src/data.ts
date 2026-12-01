@@ -18,35 +18,36 @@ export type Project = {
   href?: string
   slug?: string
   linkLabel?: string
-  icon: 'grid' | 'search' | 'mapreduce'
+  icon: 'fakebook' | 'search' | 'mapreduce'
 }
 
 export const projects: Project[] = [
   {
-    id: '01_project',
-    title: 'Project One',
-    description: 'A software development project showcasing problem-solving, application design, and implementation.',
-    tags: ['Software Engineering', 'Problem Solving'],
-    href: '#',
-    icon: 'grid',
+    id: '01_mapreduce',
+    title: 'MapReduce',
+    description: 'A multithreaded MapReduce framework in Python, built solo as a course project from starter code. A Manager sends map and reduce tasks to Workers over TCP and uses UDP heartbeats to reassign tasks from failed Workers.',
+    tags: ['Python', 'Multithreading', 'Distributed Systems'],
+    slug: 'mapreduce',
+    linkLabel: 'read write-up',
+    icon: 'mapreduce',
   },
   {
     id: '02_search_engine',
     title: 'Search Engine',
-    description: 'A search engine over about 3,000 Wikipedia pages, built as a university course project. A MapReduce pipeline builds a three-segment inverted index, three Flask index servers rank matches using tf-idf similarity blended with precomputed PageRank, and a Flask web app queries them in parallel and merges the top results.',
+    description: 'A search engine over about 3,000 Wikipedia pages, built solo as a course project. Three Flask index servers rank matches using tf-idf and PageRank, and a Flask web app queries them in parallel and merges the top results.',
     tags: ['Python', 'Flask', 'MapReduce'],
     slug: 'search-engine',
     linkLabel: 'read write-up',
     icon: 'search',
   },
   {
-    id: '03_mapreduce',
-    title: 'MapReduce',
-    description: 'A multithreaded MapReduce framework in Python. A Manager distributes map and reduce tasks to Workers over TCP, uses UDP heartbeats to detect failed Workers, and reassigns their tasks.',
-    tags: ['Python', 'Multithreading', 'Distributed Systems'],
-    slug: 'mapreduce',
+    id: '03_fakebook_jdbc',
+    title: 'Fakebook JDBC',
+    description: 'Nine Java/JDBC queries over an Oracle social-network dataset, built solo as a database course project. All nine matched the expected output, including friend suggestions ranked by mutual-friend count.',
+    tags: ['Java', 'JDBC', 'SQL'],
+    slug: 'fakebook-jdbc',
     linkLabel: 'read write-up',
-    icon: 'mapreduce',
+    icon: 'fakebook',
   },
 ];
 
