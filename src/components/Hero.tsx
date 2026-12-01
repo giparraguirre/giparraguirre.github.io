@@ -17,7 +17,7 @@ export default function Hero() {
         <p className="lede">{profile.intro}</p>
       </div>
       <Panel title="me.png" className="avatar-panel" bodyClassName="avatar-body">
-        <img className="avatar" src={mePixel} width={240} height={240} alt="Photo of Gian Marco, smiling" />
+        <img className="avatar" src={mePixel} width={240} height={240} alt="Photo of Gianmarco, smiling" />
       </Panel>
       </div>
     </header>

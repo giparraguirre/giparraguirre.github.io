@@ -28,7 +28,7 @@ export default function PixelAvatar() {
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       shapeRendering="crispEdges"
       role="img"
-      aria-label="Pixel-art portrait of Gian Marco: smiling, dark hair, navy suit and pink tie"
+      aria-label="Pixel-art portrait of Gianmarco: smiling, dark hair, navy suit and pink tie"
     >
       {RUNS.map((r, i) => (
         <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.c} />
