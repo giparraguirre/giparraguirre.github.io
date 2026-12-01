@@ -53,6 +53,27 @@ function Icon({ kind }: { kind: Project['icon'] }) {
           <rect x="8" y="6" width="1" height="1" fill="#FFC46B" />
         </>
       )}
+      {kind === 'instagram' && (
+        <>
+          <g fill="#3E6AA8">
+            <rect x="5" y="2" width="6" height="2" />
+            <rect x="1" y="4" width="14" height="10" />
+          </g>
+          <g fill="#5ED4E8">
+            <rect x="6" y="5" width="4" height="1" />
+            <rect x="5" y="6" width="6" height="6" />
+            <rect x="6" y="12" width="4" height="1" />
+            <rect x="4" y="7" width="1" height="4" />
+            <rect x="11" y="7" width="1" height="4" />
+          </g>
+          <g fill="#07101F">
+            <rect x="6" y="7" width="4" height="4" />
+          </g>
+          <rect x="7" y="8" width="1" height="1" fill="#D6E6FF" />
+          <rect x="2" y="5" width="2" height="1" fill="#FF7A93" />
+          <rect x="12" y="5" width="2" height="2" fill="#FFC46B" />
+        </>
+      )}
       {kind === 'mapreduce' && (
         <>
           <g fill="#3E6AA8">

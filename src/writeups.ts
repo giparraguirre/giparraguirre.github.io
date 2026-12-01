@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import FakebookDiagram from './components/FakebookDiagram'
+import InstagramDiagram from './components/InstagramDiagram'
 import MapReduceDiagram from './components/MapReduceDiagram'
 import SearchEngineDiagram from './components/SearchEngineDiagram'
 
@@ -23,7 +24,7 @@ export const writeups: WriteUpContent[] = [
   sections: [
     {
       heading: 'Overview',
-      body: 'A MapReduce framework in Python, built on my own as a course project. The course provided starter code. I wrote the Manager and Worker, and later fixed a heartbeat bug with AI assistance.\n\nA job is split into map tasks that turn input into key and value pairs, and reduce tasks that combine the values for each key. A Manager hands these tasks to a set of Workers.',
+      body: 'A MapReduce framework in Python, built on my own as a course project. The course provided starter code. I wrote the Manager and Worker, and later diagnosed and fixed a heartbeat bug with AI assistance.\n\nA job is split into map tasks that turn input into key and value pairs, and reduce tasks that combine the values for each key. A Manager hands these tasks to a set of Workers.',
     },
     {
       heading: 'Architecture',
@@ -35,7 +36,7 @@ export const writeups: WriteUpContent[] = [
     },
     {
       heading: 'Fault tolerance',
-      body: 'A Worker silent for more than 10 seconds is marked dead, and its task is queued again for another Worker.\n\nAfter the course, an AI-assisted check found that heartbeats never reached the Manager. I fixed this with AI assistance, and this page describes the fixed code.\n\nRecovery is partial. One longer job crashed the Manager’s message thread, and I don’t know the cause or whether it still happens. Some connection failures and late messages are not handled, and the Manager is a single point of failure.',
+      body: 'A Worker silent for more than 10 seconds is marked dead, and its task is queued again for another Worker.\n\nAfter the course, I diagnosed and fixed, with AI assistance, a bug where heartbeats never reached the Manager. This page describes the fixed code.\n\nRecovery is partial. One longer job crashed the Manager’s message thread, and I don’t know the cause or whether it still happens. Some connection failures and late messages are not handled, and the Manager is a single point of failure.',
     },
     {
       heading: 'Testing',
@@ -102,5 +103,33 @@ export const writeups: WriteUpContent[] = [
         body: 'Three queries make an extra database call for every result row. I would try a single query for each and time both versions, since an expensive join or subquery can be slower than looping in Java. I would also add my own edge-case tests, such as users with missing birth dates or states with no events, rather than relying on the course tests alone.',
       },
     ],
-  }
+  },
+  {
+    slug: 'instagram-clone',
+    title: 'Instagram Clone',
+    note,
+    diagram: InstagramDiagram,
+    sections: [
+      {
+        heading: 'Overview',
+        body: 'An Instagram-style photo-sharing web app, built by a team of three as a university course project. The course provided the tests and tool configuration. The home feed is a React app with infinite scroll, double-click to like, and likes and comments without a page reload.\n\nWe worked on everything together. My work included live-updating timestamps and comment deletion in the feed, REST API authentication, the SQLite schema, most of the SQL behind the server-rendered pages, and helping deploy the app to AWS EC2 behind nginx.',
+      },
+      {
+        heading: 'Architecture',
+        body: 'One Flask app serves two kinds of pages. The home page loads a React feed that gets its data from a JSON REST API, while the other pages are rendered on the server. Both share one SQLite database, and uploaded images are stored as files.\n\nThe feed fetches a list of ten posts at a time, then each post loads its own details. The API accepts a login session cookie or HTTP Basic credentials.',
+      },
+      {
+        heading: 'Engineering problems',
+        body: 'Stable scrolling: new uploads could shift posts between pages, so each next-page link remembers the newest post from the first request and ignores later ones.\n\nStale responses: on initial loads, the feed drops a response that arrives after its component is removed or its URL changes.\n\nRepeat likes: liking an already-liked post returns the existing like instead of adding another.',
+      },
+      {
+        heading: 'Testing',
+        body: 'All 23 Python tests, covering the API, scripts and code style, passed in a recent check.',
+      },
+      {
+        heading: 'What I would improve',
+        body: 'First, validate API input, since some bad requests cause server errors. Then close two gaps: deleting a post can make scrolling skip another, and two simultaneous requests could store the same like twice. I would also return post details with the list to avoid one request per post.',
+      },
+    ],
+  },
 ]

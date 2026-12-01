@@ -18,21 +18,12 @@ export type Project = {
   href?: string
   slug?: string
   linkLabel?: string
-  icon: 'fakebook' | 'search' | 'mapreduce'
+  icon: 'fakebook' | 'search' | 'mapreduce' | 'instagram'
 }
 
 export const projects: Project[] = [
   {
-    id: '01_mapreduce',
-    title: 'MapReduce',
-    description: 'A multithreaded MapReduce framework in Python, built solo as a course project from starter code. A Manager sends map and reduce tasks to Workers over TCP and uses UDP heartbeats to reassign tasks from failed Workers.',
-    tags: ['Python', 'Multithreading', 'Distributed Systems'],
-    slug: 'mapreduce',
-    linkLabel: 'read write-up',
-    icon: 'mapreduce',
-  },
-  {
-    id: '02_search_engine',
+    id: '01_search_engine',
     title: 'Search Engine',
     description: 'A search engine over about 3,000 Wikipedia pages, built solo as a course project. Three Flask index servers rank matches using tf-idf and PageRank, and a Flask web app queries them in parallel and merges the top results.',
     tags: ['Python', 'Flask', 'MapReduce'],
@@ -41,7 +32,25 @@ export const projects: Project[] = [
     icon: 'search',
   },
   {
-    id: '03_fakebook_jdbc',
+    id: '02_mapreduce',
+    title: 'MapReduce',
+    description: 'A multithreaded MapReduce framework in Python, built solo as a course project from starter code. A Manager sends map and reduce tasks to Workers over TCP and uses UDP heartbeats to reassign tasks from failed Workers.',
+    tags: ['Python', 'Multithreading', 'Distributed Systems'],
+    slug: 'mapreduce',
+    linkLabel: 'read write-up',
+    icon: 'mapreduce',
+  },
+  {
+    id: '03_instagram_clone',
+    title: 'Instagram Clone',
+    description: 'A photo-sharing web app built by a team of three as a course project. A React feed on a Flask REST API supports infinite scroll, and likes and comments without a page reload.',
+    tags: ['React', 'Flask', 'REST API'],
+    slug: 'instagram-clone',
+    linkLabel: 'read write-up',
+    icon: 'instagram',
+  },
+  {
+    id: '04_fakebook_jdbc',
     title: 'Fakebook JDBC',
     description: 'Nine Java/JDBC queries over an Oracle social-network dataset, built solo as a database course project. All nine matched the expected output, including friend suggestions ranked by mutual-friend count.',
     tags: ['Java', 'JDBC', 'SQL'],
