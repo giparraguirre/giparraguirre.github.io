@@ -1,7 +1,7 @@
 import { profile } from '../data'
 import ServerRoom from './ServerRoom'
 import Panel from './Panel'
-import PixelAvatar from './PixelAvatar'
+import mePixel from '../assets/me-cutout.webp'
 
 export default function Hero() {
   return (
@@ -18,7 +18,7 @@ export default function Hero() {
         <p className="lede">{profile.intro}</p>
       </div>
       <Panel title="me.png" className="avatar-panel" bodyClassName="avatar-body">
-        <PixelAvatar />
+        <img className="avatar" src={mePixel} width={240} height={240} alt="Photo of Gian Marco, smiling" />
       </Panel>
       </div>
       <div className="px scene">
