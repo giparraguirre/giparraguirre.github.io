@@ -87,6 +87,9 @@ h2 { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: 20p
 .copyright { margin-top: 10px; font-size: 20px; color: var(--text-dim); }
 
 /* project cards */
+@media (min-width: 761px) {
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+}
 .card { display: flex; flex-direction: column; }
 .card-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .card h3 { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: 14px; line-height: 1.5; color: var(--white); }

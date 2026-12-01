@@ -105,7 +105,7 @@ export default function Projects() {
   return (
     <section id="projects" className="wrap section">
       <h2>PROJECTS</h2>
-      <div className="grid">
+      <div className="grid project-grid">
         {projects.map((p) => (
           <Panel key={p.id} title={p.id} className="card" bodyClassName="card-body">
             <Icon kind={p.icon} />
