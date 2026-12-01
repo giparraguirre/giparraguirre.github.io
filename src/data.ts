@@ -33,7 +33,7 @@ export const projects: Project[] = [
   {
     id: '02_search_engine',
     title: 'Search Engine',
-    description: 'A scalable search engine over a Wikipedia crawl. Uses MapReduce to build an inverted index, sharded Flask index servers for tf-idf and PageRank ranking, and a web UI with LLM-generated summaries.',
+    description: 'A search engine over about 3,000 Wikipedia pages, built as a university course project. A MapReduce pipeline builds a three-segment inverted index, three Flask index servers rank matches using tf-idf similarity blended with precomputed PageRank, and a Flask web app queries them in parallel and merges the top results.',
     tags: ['Python', 'Flask', 'MapReduce'],
     slug: 'search-engine',
     linkLabel: 'read write-up',

@@ -5,9 +5,8 @@ const indexX = [80, 270, 460]
 const requests: Line[] = [
   // browser -> search server
   [340, 86, 340, 130],
-  // search server -> documents DB and LLM
+  // search server -> documents DB
   [270, 158, 200, 158],
-  [410, 158, 480, 158],
   // search server -> index servers
   ...indexX.map((x): Line => [340, 186, x + 70, 250]),
 ]
@@ -21,8 +20,8 @@ export default function SearchEngineDiagram() {
       <title>Search engine architecture</title>
       <desc>
         The Browser sends a query and weight to the Search server. The Search server fans out to three Index servers, which
-        rank with tf-idf and PageRank, and merges their results. It reads titles, URLs and summaries from the Documents DB
-        and asks an Ollama LLM to summarize the top 3 results. A MapReduce pipeline builds the three index segments offline.
+        rank with tf-idf and PageRank, and merges their results. It reads titles, URLs and excerpts from the Documents DB.
+        A MapReduce pipeline builds the three index segments offline.
       </desc>
       <rect className="bg" width="680" height="470" />
       <ArrowHead id="se-arrow" />
@@ -30,9 +29,8 @@ export default function SearchEngineDiagram() {
       <Arrows lines={offline} head="se-arrow" dashed />
 
       <Box x={270} y={30} title="Browser" sub="query + weight" />
-      <Box x={60} y={130} title="Documents DB" sub="title, URL, summary" />
+      <Box x={60} y={130} title="Documents DB" sub="title, URL, excerpt" />
       <Box x={270} y={130} title="Search server" sub="fans out, merges" worker />
-      <Box x={480} y={130} title="Ollama LLM" sub="summarizes top 3" worker />
       {indexX.map((x, i) => (
         <Box key={x} x={x} y={250} title={`Index server ${i}`} sub="tf-idf + PageRank" worker />
       ))}

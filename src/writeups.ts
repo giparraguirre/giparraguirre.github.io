@@ -54,28 +54,19 @@ export const writeups: WriteUpContent[] = [
     sections: [
       {
         heading: 'Overview',
-        body: 'A scalable search engine over a Wikipedia crawl, with a MapReduce pipeline that builds an inverted index, REST index servers, and a search server with a web UI.',
+        body: 'A search engine over 3,062 Wikipedia pages, built on my own as a university course project. The course provided the crawl, PageRank values, tests, and some starter code.\n\nA user types a query and gets the top ten pages. A page must contain every meaningful query word, and is ranked by a mix of text similarity (tf-idf) and link popularity (PageRank) that the user can adjust with a slider.',
       },
       {
-        heading: 'Indexing pipeline',
-        body: 'Chained MapReduce jobs clean and tokenize the crawl, remove stop words, and compute tf-idf statistics. Output is split into three segments by document ID.',
+        heading: 'Architecture',
+        body: 'A chain of MapReduce jobs in Python turns raw HTML into an inverted index, a map from words to pages, split into three segments. Three Flask index servers each search one segment. A Flask search server queries all three in parallel, merges the results, and renders the page.',
       },
       {
-        heading: 'Index servers',
-        body: 'Each Flask server loads one segment plus PageRank data into memory and serves ranked hits through a REST endpoint. Multi-word queries require every term to match.',
+        heading: 'Engineering problems',
+        body: 'Comparable scores: statistics about the whole collection are computed before the index is split, so results from different servers can be merged directly.\n\nParallel queries: the search server uses one thread per index server and merges their sorted results, stopping after ten.',
       },
       {
-        heading: 'Ranking',
-        body: 'Cosine similarity over tf-idf vectors is blended with PageRank using a user-adjustable weight: score = w x PageRank + (1 - w) x similarity.',
-      },
-      {
-        heading: 'Search server',
-        body: 'Queries all index servers concurrently in threads, merges the ranked results, and renders paginated pages with titles and summaries from a SQLite document store. A retrieval-augmented summary of the top results loads asynchronously so the page renders first.',
-      },
-      {
-        heading: 'What I learned',
-        // TODO(fill in): what you learned
-        body: '[TODO: what I learned]',
+        heading: 'Testing and next steps',
+        body: 'All 30 course tests pass. The system is built for light use on one machine. Next, I would compute document weights once at startup so it can handle more simultaneous searches, and tell users when results are partial.',
       },
     ],
   },
